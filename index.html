@@ -1,146 +1,83 @@
-<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>বিজয় টু ইউনিকোড ও ইউনিকোড টু বিজয় কনভার্টার | অক্ষর</title><meta name="keywords" content="বিজয় টু ইউনিকোড, ইউনিকোড টু বিজয়, বাংলা কনভার্টার, Bijoy to Unicode, Unicode to Bijoy, SutonnyMJ converter, offline Bangla converter"><meta property="og:site_name" content="অক্ষর"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="বিজয় ও ইউনিকোড কনভার্টার"><meta name="twitter:description" content="অফলাইনে বাংলা লেখা রূপান্তর।"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "বিজয় ও ইউনিকোডের পার্থক্য কী?", "acceptedAnswer": {"@type": "Answer", "text": "বিজয় লেখা ইংরেজি কোডে সেভ হয় এবং বিশেষ ফন্টে বাংলা দেখায়। ইউনিকোডে বাংলা অক্ষরের নিজস্ব কোড আছে।"}}, {"@type": "Question", "name": "ইন্টারনেট ছাড়া চলবে?", "acceptedAnswer": {"@type": "Answer", "text": "হ্যাঁ। অ্যাপ ও কনভার্টার ফাইল ডিভাইসে থাকলে ইন্টারনেট লাগে না।"}}]}, {"@type": "HowTo", "name": "বিজয় থেকে ইউনিকোডে রূপান্তর", "step": [{"@type": "HowToStep", "text": "লেখা পেস্ট করুন"}, {"@type": "HowToStep", "text": "রূপান্তরের দিক বেছে নিন"}, {"@type": "HowToStep", "text": "ফলাফল কপি করুন"}]}]}</script>
-<meta name="description" content="বাংলা লেখা বিজয় (SutonnyMJ) থেকে ইউনিকোড এবং ইউনিকোড থেকে বিজয়ে রূপান্তর করুন। বিনামূল্যে, অফলাইনে, আপনার লেখা ডিভাইসেই থাকে।">
-<meta name="robots" content="index,follow"><meta name="author" content="রায়সুল ইসলাম সাঈদ (Raisul Islam Saied)"><link rel="author" href="https://raisulislamsaied.com"><meta name="theme-color" content="#f5f7fc">
-<meta property="og:type" content="website"><meta property="og:locale" content="bn_BD"><meta property="og:title" content="অক্ষর: বিজয় ও ইউনিকোড কনভার্টার"><meta property="og:description" content="অফলাইনে দুই দিকেই বাংলা লেখা রূপান্তর করুন।">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23101a3a'/><text x='32' y='46' font-size='40' text-anchor='middle' fill='white'>অ</text></svg>">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"অক্ষর","alternateName":"Bijoy to Unicode Converter","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"bn","offers":{"@type":"Offer","price":"0","priceCurrency":"BDT"},"author":{"@type":"Person","name":"রায়সুল ইসলাম সাঈদ","alternateName":"Raisul Islam Saied","url":"https://raisulislamsaied.com"}}</script>
-<style>
-:root{--ink:#101a3a;--mute:#56607f;--line:#d9deec;--blue:#2f45d8;--red:#d9392f;color-scheme:light}
-*{box-sizing:border-box;margin:0}
-body{background:#f5f7fc;color:var(--ink);font:16px/1.7 "Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif}
-.w{max-width:1120px;margin:auto;padding:0 18px}
-nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
-.logo{font:700 24px "Noto Serif Bengali",serif}
-h1{font:700 clamp(34px,7vw,68px)/1.25 "Noto Serif Bengali",serif;padding-top:40px}
-.lead{color:var(--mute);max-width:56ch;margin-top:8px}
-.spec{display:flex;align-items:baseline;gap:16px;margin:22px 0;border-block:1px solid var(--red);padding:6px 0;font-size:30px}
-.spec i{font-style:normal;color:var(--red)}.spec code{color:var(--blue)}
-.tool{background:#fff;border:1px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:10px 10px 0 #dfe4fb}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1px;background:var(--line)}
-.pane{background:#fff;display:flex;flex-direction:column}
-.head,.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 16px}
-.head{justify-content:space-between;font-weight:700}.head span{color:var(--mute);font-weight:400;font-size:14px}
-textarea{width:100%;min-height:320px;border:0;padding:6px 16px;font:var(--fs,20px)/1.9 "Noto Sans Bengali",sans-serif;color:inherit;background:transparent;resize:vertical}
-textarea.bj{font-family:SutonnyLocal,SutonnyMJ,monospace}
-button,.btn{font:600 14px/1 "Hind Siliguri",system-ui,sans-serif;padding:11px 15px;border:1px solid var(--line);border-radius:99px;background:#fff;color:var(--ink);cursor:pointer}
-button:hover,.btn:hover{border-color:var(--ink)}
-.main{background:var(--blue);border-color:var(--blue);color:#fff}
-button:focus-visible,textarea:focus-visible,.btn:focus-within,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>অক্ষর কনভার্টার | বিজয় টু ইউনিকোড ও ইউনিকোড টু বিজয়</title><meta name="description" content="অক্ষর কনভার্টার দিয়ে বিজয় থেকে ইউনিকোড এবং ইউনিকোড থেকে বিজয়ে বাংলা লেখা মুহূর্তেই রূপান্তর করুন। বিনামূল্যে, সহজ ও দ্রুত।"><meta name="keywords" content="অক্ষর কনভার্টার, বিজয় টু ইউনিকোড, ইউনিকোড টু বিজয়, বাংলা ফন্ট কনভার্টার, Bijoy to Unicode, Unicode to Bijoy, Bangla converter, SutonnyMJ to Unicode, Avro to Bijoy"><meta name="author" content="Raisul Islam Saied"><meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large"><meta name="application-name" content="অক্ষর কনভার্টার"><meta name="theme-color" content="#ffffff"><meta property="og:type" content="website"><meta property="og:locale" content="bn_BD"><meta property="og:site_name" content="অক্ষর কনভার্টার"><meta property="og:title" content="অক্ষর কনভার্টার | বিজয় টু ইউনিকোড ও ইউনিকোড টু বিজয়"><meta property="og:description" content="অক্ষর কনভার্টার দিয়ে বিজয় থেকে ইউনিকোড এবং ইউনিকোড থেকে বিজয়ে বাংলা লেখা মুহূর্তেই রূপান্তর করুন। বিনামূল্যে, সহজ ও দ্রুত।"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="অক্ষর কনভার্টার | বিজয় টু ইউনিকোড ও ইউনিকোড টু বিজয়"><meta name="twitter:description" content="অক্ষর কনভার্টার দিয়ে বিজয় থেকে ইউনিকোড এবং ইউনিকোড থেকে বিজয়ে বাংলা লেখা মুহূর্তেই রূপান্তর করুন। বিনামূল্যে, সহজ ও দ্রুত।">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%233347e8'/><text x='32' y='45' font-size='38' text-anchor='middle' fill='white'>অ</text></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Tiro+Bangla&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "অক্ষর কনভার্টার", "alternateName": ["Okkhor Converter", "Bijoy to Unicode Converter"], "description": "অক্ষর কনভার্টার দিয়ে বিজয় থেকে ইউনিকোড এবং ইউনিকোড থেকে বিজয়ে বাংলা লেখা মুহূর্তেই রূপান্তর করুন। বিনামূল্যে, সহজ ও দ্রুত।", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "bn", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BDT"}, "author": {"@type": "Person", "name": "Raisul Islam Saied", "alternateName": "রায়সুল ইসলাম সাঈদ", "url": "https://raisulislamsaied.com"}, "featureList": ["সঙ্গে সঙ্গে ফলাফল", "দুই দিকেই রূপান্তর", "লেখা থাকে গোপন", "ফাইল খুলুন ও রাখুন", "সব পর্দায় মানানসই", "সম্পূর্ণ বিনামূল্যে"]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "বিজয় থেকে ইউনিকোডে কীভাবে রূপান্তর করব?", "acceptedAnswer": {"@type": "Answer", "text": "দিক হিসেবে “বিজয় → ইউনিকোড” বেছে নিন, লেখা পেস্ট করুন এবং ফলাফল কপি করুন।"}}, {"@type": "Question", "name": "ইউনিকোড থেকে বিজয়ে কীভাবে করব?", "acceptedAnswer": {"@type": "Answer", "text": "“ইউনিকোড → বিজয়” বেছে নিয়ে বাংলা লেখাটি দিন।"}}, {"@type": "Question", "name": "অক্ষর কনভার্টার কি বিনামূল্যে?", "acceptedAnswer": {"@type": "Answer", "text": "হ্যাঁ, কোনো ফি বা নিবন্ধন লাগে না।"}}, {"@type": "Question", "name": "আমার লেখা কি কোথাও জমা হয়?", "acceptedAnswer": {"@type": "Answer", "text": "না। রূপান্তর আপনার ডিভাইসেই হয়।"}}, {"@type": "Question", "name": "মোবাইলে ব্যবহার করা যায়?", "acceptedAnswer": {"@type": "Answer", "text": "হ্যাঁ, আধুনিক মোবাইল ব্রাউজারে ব্যবহার করা যায়।"}}, {"@type": "Question", "name": "ইউনিকোড কেন দরকার?", "acceptedAnswer": {"@type": "Answer", "text": "ওয়েবসাইট, সামাজিক মাধ্যম ও সার্চে বাংলা লেখা ঠিকভাবে পড়তে ও খুঁজে পেতে ইউনিকোড দরকার।"}}]}]}</script><style>
+:root{--ink:#0e1533;--mute:#59617f;--line:#e3e7f3;--blue:#3347e8;--pink:#d6336c;--g:linear-gradient(115deg,#3347e8,#7b3fe4 55%,#d6336c);color-scheme:light}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font:17px/1.75 "Hind Siliguri",sans-serif;color:var(--ink);background:radial-gradient(60rem 36rem at 0 0,#e6eaff,transparent),radial-gradient(52rem 34rem at 100% 0,#ffe8f0,transparent),#fbfcff}
+.w{max-width:1180px;margin:auto;padding:0 20px}section{scroll-margin-top:80px}
+nav{position:sticky;top:0;z-index:5;background:#ffffffd9;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;justify-content:space-between;align-items:center;height:68px}
+.logo{display:flex;gap:10px;align-items:center;font-weight:700;font-size:20px;text-decoration:none;color:inherit}.logo b{width:40px;height:40px;border-radius:12px;background:var(--g);color:#fff;display:grid;place-items:center}
+.links a{color:var(--mute);text-decoration:none;margin-left:28px;font-weight:600}
+h1,h2{font-family:"Tiro Bangla",serif;font-weight:400;text-align:center;line-height:1.3}
+h1{font-size:clamp(36px,6.4vw,66px);padding-top:56px}h1 span{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{text-align:center;color:var(--mute);max-width:56ch;margin:14px auto 32px;font-size:19px}
+.seg{display:flex;justify-content:center;margin-bottom:22px}.seg button{border:0;background:none;padding:12px 20px}.seg>div{background:#fff;border:1px solid var(--line);border-radius:99px;padding:5px;box-shadow:0 10px 26px -16px #3347e8}.seg .on{background:var(--g);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px}
+.pane{background:#fff;border:1.5px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:0 24px 50px -34px #0e153366;transition:.25s}
+.pane:focus-within{border-color:var(--blue);box-shadow:0 0 0 5px #3347e81c,0 28px 50px -30px #3347e877}
+.head{display:flex;justify-content:space-between;padding:15px 22px;border-bottom:1px solid var(--line);font-weight:700;background:#f8f9ff}.head span{font-weight:400;font-size:14px;color:var(--mute)}
+textarea{display:block;width:100%;height:380px;resize:none;border:0;outline:0;padding:18px 22px;font:20px/1.9 "Hind Siliguri",sans-serif;color:inherit}
+textarea.bj{font-family:SutonnyMJ,monospace}
+.acts{display:flex;gap:10px;flex-wrap:wrap;padding:14px 18px;border-top:1px solid var(--line)}
+button,.btn{font:600 15px "Hind Siliguri",sans-serif;padding:10px 18px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;transition:.2s}
+button:hover,.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px -10px #0e1533}
+button:focus-visible,summary:focus-visible,a:focus-visible,.btn:focus-within{outline:3px solid var(--pink);outline-offset:2px}
+.main{background:var(--g);border:0;color:#fff}.main.done{background:#0b8f66}
 input[type=file]{position:absolute;opacity:0;width:1px}
-.bar{border-bottom:1px solid var(--line);justify-content:space-between}
-#msg{text-align:center;min-height:28px;color:var(--blue);margin-top:14px}
-h2{font:700 28px "Noto Serif Bengali",serif;margin:44px 0 12px}
-details{border-top:1px solid var(--line);padding:14px 0}summary{font-weight:700;cursor:pointer}
-footer{border-top:3px double var(--ink);margin-top:44px;padding:20px 0 32px;text-align:center}
-html{scroll-behavior:smooth}
-body{font-family:HS,sans-serif;background:radial-gradient(60rem 40rem at 0 0,#e4ebff,transparent),radial-gradient(50rem 36rem at 100% 8%,#ffe6ea,transparent),radial-gradient(48rem 36rem at 60% 45%,#dcf7ee,transparent),#fbfcff}
-h1,h2,.logo{font-family:TB,serif;font-weight:400}
-h1{text-align:center;padding-top:64px;background:linear-gradient(100deg,#101a3a,#2f45d8,#c02d6b,#101a3a) 0/300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 12s linear infinite}
-.lead{margin:12px auto;text-align:center;font-size:19px}
-.spec{justify-content:center;border:0;font-size:44px;font-family:TB,serif}.spec>*{animation:bob 4s ease-in-out infinite}.spec i{animation-delay:.3s}.spec code{animation-delay:.6s}
-nav{position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}
-.links a{color:var(--ink);text-decoration:none;margin-right:16px;font-weight:600}
-.tool{border:1px solid #fff;border-radius:28px;box-shadow:0 30px 70px -30px #2f45d866,0 0 0 1px var(--line);background:#fffc}
-textarea{font-family:HS,sans-serif;transition:background .3s}textarea:focus{background:#f7f9ff;outline:0;box-shadow:inset 0 -3px var(--blue)}
-textarea.bj{font-family:SutonnyLocal,SutonnyMJ,monospace}
-button,.btn{font-family:HS,sans-serif;transition:transform .2s,box-shadow .2s,background .2s}
-button:hover,.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px -8px #101a3a66}button:active{transform:scale(.96)}
-.main{background:linear-gradient(120deg,#2f45d8,#6a3fd0)}
-h2{font-size:34px;text-align:center;margin:88px 0 26px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;transition:transform .3s,box-shadow .3s}
-.card:hover{transform:translateY(-6px);box-shadow:0 24px 40px -24px #2f45d877}
-.card h3{font-size:20px}.card p{color:var(--mute)}
-.scroll{overflow-x:auto;background:#fff;border-radius:22px;border:1px solid var(--line)}table{width:100%;border-collapse:collapse;text-align:left}td,th{padding:12px 20px;border-bottom:1px solid var(--line)}td:first-child{font:24px TB,serif}tr:hover td{background:#f3f5ff}
-details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:10px}
-.rv{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}.rv.on{opacity:1;transform:none}
-@keyframes flow{to{background-position:300%}}@keyframes bob{50%{transform:translateY(-8px)}}
-@media(max-width:600px){.links{display:none}.spec{font-size:32px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
-@font-face{font-family:SutonnyLocal;src:local("SutonnyMJ"),url("SutonnyMJ/SUTOM___.TTF")}
-h1{animation:none;background:none;color:var(--ink);font-size:clamp(34px,6vw,60px);padding-top:48px}
-.spec>*{animation:none}.spec{margin:14px 0 30px;font-size:30px;color:var(--mute)}
-body{background:linear-gradient(#e9eeff,#fbfcff 520px)}
-.main{background:var(--blue)}a.btn{text-decoration:none}
-.tool{box-shadow:0 24px 60px -34px #101a3a66,0 0 0 1px var(--line)}
-h2{margin-top:72px}.prose{max-width:68ch;margin:auto}.prose p{margin-bottom:12px;color:var(--mute)}
-#setup{background:#fff;border:2px dashed var(--red);border-radius:18px;padding:18px;margin-bottom:18px;text-align:center}
-.tool{background:none;border:0;box-shadow:none;overflow:visible}.bar{border:0;padding-inline:0}
-.grid{gap:20px;background:none}
-.pane{border-radius:24px;border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(var(--a,0deg),#d9deec,#d9deec) border-box;box-shadow:0 18px 44px -28px #101a3a55;transition:transform .35s,box-shadow .35s;animation:rise .7s both}
-.pane+.pane{animation-delay:.12s}
-.pane:focus-within{transform:translateY(-4px);box-shadow:0 30px 54px -26px #2f45d877;background:linear-gradient(#fff,#fff) padding-box,conic-gradient(from var(--a),#2f45d8,#c02d6b,#0b9b76,#2f45d8) border-box;animation:spin 4s linear infinite}
-@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
-.head{border-bottom:1px solid var(--line)}textarea{border-radius:0;margin-top:6px}
-textarea.flash{animation:flash .5s}.grid.flip .pane{animation:flip .5s}
-#copy.done{background:#0b8f66;animation:pop .5s}
+h2{font-size:clamp(30px,4vw,42px);margin:100px 0 32px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px;transition:.25s}.card:hover{transform:translateY(-6px);box-shadow:0 26px 44px -30px #3347e8}
+.card i{font-style:normal;font-size:24px;width:52px;height:52px;border-radius:16px;background:#eef0ff;display:grid;place-items:center;margin-bottom:14px}.card p{color:var(--mute)}
+.text{max-width:72ch;margin:auto;color:var(--mute)}.text p{margin-bottom:14px}
+details{max-width:780px;margin:0 auto 12px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 24px}summary{font-weight:700;cursor:pointer}
+.dev{margin:110px 0 40px;border-radius:32px;background:#0e1533;color:#fff;padding:44px;display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between}
+.who{display:flex;gap:20px;align-items:center}.ava{width:84px;height:84px;flex:none;border-radius:50%;background:var(--g);display:grid;place-items:center;font:36px "Tiro Bangla",serif;box-shadow:0 0 0 6px #ffffff1a}
+.dev small{color:#aab4e8;font-size:15px}.dev strong{display:block;font:400 30px/1.4 "Tiro Bangla",serif}
+.dev a{background:#fff;color:var(--ink);text-decoration:none;padding:13px 24px;border-radius:99px;font-weight:700}
+footer{text-align:center;color:var(--mute);padding-bottom:30px;font-size:15px}
 .dot{position:fixed;width:9px;height:9px;border-radius:50%;pointer-events:none;z-index:9}
-#msg:not(:empty){position:fixed;left:50%;bottom:24px;translate:-50% 0;z-index:8;background:var(--ink);color:#fff;padding:8px 20px;border-radius:99px;white-space:nowrap;animation:rise .3s both}
-.dev{color:var(--blue);font-weight:600;font-size:20px}
-@keyframes rise{from{opacity:0;translate:0 24px}}@keyframes spin{to{--a:360deg}}@keyframes flash{40%{background:#e9eeff}}@keyframes flip{50%{transform:rotateX(8deg) scale(.97);opacity:.5}}@keyframes pop{40%{transform:scale(1.14)}}
-</style></head><body><div class="w">
-<nav><div class="logo">অক্ষর</div><div class="links"><a href="#features">সুবিধা</a><a href="#how">ব্যবহার</a><a href="#faq">প্রশ্ন</a></div><a class="btn main" href="#in">কনভার্ট করুন</a></nav>
-<main><header><h1>বিজয় টু ইউনিকোড কনভার্টার</h1><p class="lead">ইউনিকোড টু বিজয়ও একই জায়গায়। পেস্ট করলেই রূপান্তর। ইন্টারনেট লাগে না, আপনার লেখা আপনার ডিভাইসেই থাকে।</p>
-<p class="spec"><span>কর্ম</span><i>⇄</i><code>Kg©</code></p></header>
-<div id="setup" hidden><p><b>fontconverter.min.js</b> পাওয়া যায়নি। অ্যাপের ফোল্ডারে রাখুন, অথবা একবার বেছে দিন।</p><label class="btn main">ফাইল বেছে নিন<input type="file" id="engine" accept=".js"></label></div>
-<div class="tool"><div class="acts bar"><button id="swap" class="main"></button><div><button id="mute" aria-label="শব্দ চালু বা বন্ধ">🔊</button> <button id="minus" aria-label="লেখা ছোট করুন">অ−</button> <button id="plus" aria-label="লেখা বড় করুন">অ+</button></div></div>
-<div class="grid"><section class="pane"><div class="head"><label for="in" id="inName"></label><span id="inCount"></span></div><textarea id="in" placeholder="এখানে লিখুন বা পেস্ট করুন"></textarea>
-<div class="acts"><button id="paste">পেস্ট করুন</button><label class="btn">.txt খুলুন<input type="file" id="txt" accept=".txt"></label><button id="clear">মুছুন</button></div></section>
-<section class="pane"><div class="head"><label for="out" id="outName"></label><span id="outCount"></span></div><textarea id="out" readonly placeholder="ফলাফল এখানে আসবে"></textarea>
-<div class="acts"><button id="copy" class="main">কপি করুন</button><button id="save">.txt সেভ করুন</button></div></section></div></div>
-<p id="msg" role="status"></p>
-<section id="features"><h2>কনভার্টারের সুবিধা</h2><div class="cards"><article class="card rv"><h3>দুই দিকেই রূপান্তর</h3><p>বিজয় থেকে ইউনিকোড এবং ইউনিকোড থেকে বিজয়।</p></article><article class="card rv"><h3>অফলাইনে চলে</h3><p>ইন্টারনেট ছাড়াই কাজ করে।</p></article><article class="card rv"><h3>লেখা গোপন থাকে</h3><p>রূপান্তর হয় আপনার ডিভাইসেই।</p></article><article class="card rv"><h3>লাইভ ফলাফল</h3><p>টাইপ করার সঙ্গে সঙ্গে ফল দেখা যায়।</p></article><article class="card rv"><h3>ফাইল সুবিধা</h3><p>.txt ফাইল খুলুন ও সেভ করুন।</p></article><article class="card rv"><h3>মোবাইল উপযোগী</h3><p>ফোন, ট্যাবলেট ও কম্পিউটারের পর্দায় মানানসই।</p></article></div></section><section id="how"><h2>কীভাবে ব্যবহার করবেন</h2><div class="cards"><article class="card rv"><h3>১. লেখা দিন</h3><p>বক্সে টাইপ বা পেস্ট করুন।</p></article><article class="card rv"><h3>২. দিক ঠিক করুন</h3><p>ওপরের বোতামে বিজয় বা ইউনিকোড বেছে নিন।</p></article><article class="card rv"><h3>৩. কপি করুন</h3><p>ফলাফল কপি করুন বা ফাইলে সেভ করুন।</p></article></div></section><section class="rv"><h2>যুক্তবর্ণের বিজয় রূপ</h2><div class="scroll"><table><tr><th>ইউনিকোড</th><th>বিজয় কোড</th></tr><tr><td>কর্ম</td><td><code>Kg©</code></td></tr><tr><td>ক্ষমতা</td><td><code>ÿgZv</code></td></tr><tr><td>বিজ্ঞান</td><td><code>weÁvb</code></td></tr><tr><td>মন্ত্র</td><td><code>gš¿</code></td></tr><tr><td>শ্রেণি</td><td><code>†kªwY</code></td></tr><tr><td>কৃষ্ণ</td><td><code>K…ò</code></td></tr><tr><td>উজ্জ্বল</td><td><code>D¾¡j</code></td></tr><tr><td>স্ত্রী</td><td><code>¯¿x</code></td></tr><tr><td>গ্রন্থ</td><td><code>MÖš’</code></td></tr><tr><td>ব্রাহ্মণ</td><td><code>eªvþY</code></td></tr><tr><td>সম্মান</td><td><code>m¤§vb</code></td></tr><tr><td>পদ্ধতি</td><td><code>c×wZ</code></td></tr></table></div></section><section class="rv prose"><h2>Bijoy to Unicode ও Unicode to Bijoy</h2>
-<p>পুরোনো অফিস নথি, প্রশ্নপত্র ও ছাপার ফাইলের অনেক বাংলা লেখা বিজয় (SutonnyMJ) দিয়ে টাইপ করা। ওয়েবসাইট, ফেসবুক বা অনলাইন ফরমে সেই লেখা দিতে হলে ইউনিকোডে রূপান্তর করতে হয়।</p>
-<p>আবার ইউনিকোডে লেখা নাম বা তালিকা ছাপার ডিজাইনে বিজয় ফন্টে লাগলে উল্টো রূপান্তর দরকার হয়। অক্ষর দুটি কাজই ব্রাউজারের ভেতরে করে।</p></section>
-<section id="faq" class="rv"><h2>সাধারণ প্রশ্ন</h2>
-<details><summary>বিজয় ও ইউনিকোডের পার্থক্য কী?</summary><p>বিজয় লেখা ইংরেজি কোডে সেভ হয় এবং SutonnyMJ-এর মতো ফন্টে বাংলা দেখায়। ইউনিকোডে প্রতিটি বাংলা অক্ষরের নিজস্ব কোড আছে, তাই ওয়েব ও মোবাইলে সরাসরি পড়া যায়।</p></details>
-<details><summary>ইন্টারনেট ছাড়া চলবে?</summary><p>হ্যাঁ। অ্যাপ ও কনভার্টার ফাইল ডিভাইসে থাকলে ইন্টারনেট লাগে না।</p></details>
-<details><summary>বিজয় লেখা ইংরেজির মতো দেখাচ্ছে কেন?</summary><p>ডিভাইসে বিজয় ফন্ট নেই। SutonnyMJ ফন্ট ইনস্টল করুন। কপি করা লেখা Word বা ডিজাইন সফটওয়্যারে SutonnyMJ বেছে দিলেই বাংলা দেখাবে।</p></details></section></main>
-<footer>ডিজাইন ও ডেভেলপমেন্ট<br><a class="dev" href="https://raisulislamsaied.com" target="_blank" rel="author noopener">রায়সুল ইসলাম সাঈদ · Raisul Islam Saied</a><br>raisulislamsaied.com</footer></div>
-<script src="fontconverter.js" defer></script>
-
-<script>
-const $=id=>document.getElementById(id),inp=$('in'),out=$('out');let toB=true,size=20;
-const say=t=>$('msg').textContent=t;
-function toUni(s){const a=s.split(/([\u0980-\u09ff]+\s*)/g);let r='';for(let i=0;i<a.length;i+=2)r+=(a[i]===' '?'':ConvertToUnicode(a[i]))+(a[i+1]||'');return r}
-function addEngine(c){const s=document.createElement('script');s.textContent=c;document.head.append(s)}
+#msg{position:fixed;left:50%;bottom:24px;translate:-50% 0;background:var(--ink);color:#fff;padding:9px 22px;border-radius:99px;white-space:nowrap;z-index:8}#msg:empty{display:none}
+@media(max-width:700px){.links{display:none}textarea{height:300px}.dev{padding:30px 22px;justify-content:center;text-align:center}.who{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<nav><div class="w"><a class="logo" href="#top"><b>অ</b>অক্ষর কনভার্টার</a><div class="links"><a href="#features">সুবিধা</a><a href="#uses">ব্যবহার</a><a href="#faq">প্রশ্নোত্তর</a><a href="#dev">ডেভেলপার</a></div></div></nav>
+<main class="w" id="top"><h1>বিজয় ⇄ ইউনিকোড<br><span>অক্ষর কনভার্টার</span></h1><p class="lead">বাংলা লেখা পেস্ট করুন, মুহূর্তেই রূপান্তরিত লেখা নিন।</p>
+<div class="seg"><div><button id="b">ইউনিকোড → বিজয়</button><button id="u">বিজয় → ইউনিকোড</button></div></div>
+<div class="grid"><div class="pane"><div class="head"><label for="in" id="il"></label><span id="ic"></span></div><textarea id="in" placeholder="এখানে লিখুন বা পেস্ট করুন…"></textarea><div class="acts"><button id="paste">পেস্ট</button><label class="btn">ফাইল খুলুন<input type="file" id="txt" accept=".txt"></label><button id="clear">মুছুন</button></div></div>
+<div class="pane"><div class="head"><label for="out" id="ol"></label><span id="oc"></span></div><textarea id="out" readonly placeholder="ফলাফল এখানে দেখাবে"></textarea><div class="acts"><button id="copy" class="main">কপি করুন</button><button id="save">সংরক্ষণ</button></div></div></div>
+<section id="features"><h2>কেন অক্ষর কনভার্টার</h2><div class="cards"><article class="card"><i>⚡</i><h3>সঙ্গে সঙ্গে ফলাফল</h3><p>লিখতে বা পেস্ট করতেই রূপান্তর হয়ে যায়।</p></article><article class="card"><i>⇄</i><h3>দুই দিকেই রূপান্তর</h3><p>বিজয় থেকে ইউনিকোড, আবার ইউনিকোড থেকে বিজয়।</p></article><article class="card"><i>🔒</i><h3>লেখা থাকে গোপন</h3><p>আপনার লেখা কোনো সার্ভারে পাঠানো হয় না।</p></article><article class="card"><i>📄</i><h3>ফাইল খুলুন ও রাখুন</h3><p>.txt ফাইল থেকে লেখা নিন এবং ফল সংরক্ষণ করুন।</p></article><article class="card"><i>📱</i><h3>সব পর্দায় মানানসই</h3><p>মোবাইল, ট্যাবলেট ও কম্পিউটারে সমান স্বাচ্ছন্দ্য।</p></article><article class="card"><i>৳</i><h3>সম্পূর্ণ বিনামূল্যে</h3><p>নিবন্ধন বা লগইন ছাড়াই ব্যবহার করুন।</p></article></div></section>
+<section id="uses"><h2>কাদের কাজে লাগবে</h2><div class="cards"><article class="card"><h3>অফিস ও প্রতিষ্ঠান</h3><p>পুরোনো নোটিশ, চিঠি ও তালিকা ওয়েবে প্রকাশের উপযোগী করুন।</p></article><article class="card"><h3>শিক্ষক ও শিক্ষার্থী</h3><p>প্রশ্নপত্র, নোট ও ফলাফলের লেখা প্রয়োজনমতো বদলে নিন।</p></article><article class="card"><h3>সাংবাদিক ও লেখক</h3><p>সংবাদ, প্রবন্ধ ও পাণ্ডুলিপি দ্রুত প্রস্তুত করুন।</p></article><article class="card"><h3>ডিজাইনার ও প্রিন্টিং</h3><p>ইউনিকোড লেখা ছাপার কাজের জন্য বিজয়ে নিন।</p></article></div></section>
+<section><h2>বিজয় ও ইউনিকোড সম্পর্কে</h2><div class="text"><p>বাংলাদেশে ছাপা ও দাপ্তরিক কাজে বিজয় দিয়ে টাইপ করা লেখার বড় ভাণ্ডার রয়েছে। অন্যদিকে ওয়েবসাইট, মোবাইল অ্যাপ ও সামাজিক মাধ্যমে ইউনিকোডই প্রচলিত মান।</p><p>অক্ষর কনভার্টার এই দুইয়ের মাঝে সেতুর কাজ করে: Bijoy to Unicode ও Unicode to Bijoy, দুটিই এক পাতায়।</p></div></section>
+<section id="faq"><h2>সাধারণ প্রশ্নোত্তর</h2><details><summary>বিজয় থেকে ইউনিকোডে কীভাবে রূপান্তর করব?</summary><p>দিক হিসেবে “বিজয় → ইউনিকোড” বেছে নিন, লেখা পেস্ট করুন এবং ফলাফল কপি করুন।</p></details><details><summary>ইউনিকোড থেকে বিজয়ে কীভাবে করব?</summary><p>“ইউনিকোড → বিজয়” বেছে নিয়ে বাংলা লেখাটি দিন।</p></details><details><summary>অক্ষর কনভার্টার কি বিনামূল্যে?</summary><p>হ্যাঁ, কোনো ফি বা নিবন্ধন লাগে না।</p></details><details><summary>আমার লেখা কি কোথাও জমা হয়?</summary><p>না। রূপান্তর আপনার ডিভাইসেই হয়।</p></details><details><summary>মোবাইলে ব্যবহার করা যায়?</summary><p>হ্যাঁ, আধুনিক মোবাইল ব্রাউজারে ব্যবহার করা যায়।</p></details><details><summary>ইউনিকোড কেন দরকার?</summary><p>ওয়েবসাইট, সামাজিক মাধ্যম ও সার্চে বাংলা লেখা ঠিকভাবে পড়তে ও খুঁজে পেতে ইউনিকোড দরকার।</p></details></section>
+<section class="dev" id="dev"><div class="who"><div class="ava">রা</div><div><small>ডিজাইন ও ডেভেলপমেন্ট</small><strong>রায়সুল ইসলাম সাঈদ</strong><small>Raisul Islam Saied</small></div></div><a href="https://raisulislamsaied.com" target="_blank" rel="author noopener">raisulislamsaied.com ↗</a></section></main>
+<footer>© ২০২৬ অক্ষর কনভার্টার</footer><div id="msg" role="status"></div>
+<script src="fontconverter.js" charset="utf-8"></script><script>const $=id=>document.getElementById(id),inp=$('in'),out=$('out');
+const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let toB=get('dir')!=='u',timer,ac;
+if(typeof ConvertToASCII!=='function'&&get('engine')){const s=document.createElement('script');s.textContent=get('engine');document.head.append(s)}
+const say=t=>{$('msg').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('msg').textContent='',2200)};
+const toUni=s=>{const a=s.split(/([\u0980-\u09ff]+\s*)/g);let r='';for(let i=0;i<a.length;i+=2)r+=(a[i]===' '?'':ConvertToUnicode(a[i]))+(a[i+1]||'');return r};
+const num=n=>n.toLocaleString('bn-BD')+' অক্ষর';
 function run(){
-  const ok=typeof ConvertToASCII==='function';$('setup').hidden=ok;
-  out.value=!ok||!inp.value?'':toB?ConvertToASCII(inp.value):toUni(inp.value);
-  $('inCount').textContent=inp.value.length.toLocaleString('bn-BD')+' অক্ষর';
-  $('outCount').textContent=out.value.length.toLocaleString('bn-BD')+' অক্ষর';
-  try{localStorage.setItem('draft',inp.value)}catch(e){}
+  try{out.value=!inp.value?'':toB?ConvertToASCII(inp.value):toUni(inp.value)}catch(e){out.value='';say('এই মুহূর্তে রূপান্তর করা যাচ্ছে না')}
+  $('ic').textContent=num(inp.value.length);$('oc').textContent=num(out.value.length);put('draft',inp.value);
 }
-function mode(){
-  $('swap').textContent=toB?'ইউনিকোড → বিজয়  ⇄':'বিজয় → ইউনিকোড  ⇄';
-  $('inName').textContent=toB?'ইউনিকোড':'বিজয়';$('outName').textContent=toB?'বিজয়':'ইউনিকোড';
-  inp.className=toB?'':'bj';out.className=toB?'bj':'';run();
+function mode(b){
+  toB=b;put('dir',b?'b':'u');$('b').classList.toggle('on',b);$('u').classList.toggle('on',!b);
+  $('il').textContent=b?'ইউনিকোড':'বিজয়';$('ol').textContent=b?'বিজয়':'ইউনিকোড';inp.className=b?'':'bj';out.className=b?'bj':'';run();
 }
+function tone(f,d=0){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+d;o.frequency.value=f;g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.001,t+.14);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.14)}catch(e){}}
+function burst(el){const r=el.getBoundingClientRect();for(let i=0;i<20;i++){const d=document.createElement('i'),a=i*.314,k=50+Math.random()*50;d.className='dot';d.style.cssText=`left:${r.x+r.width/2}px;top:${r.y+r.height/2}px;background:${['#3347e8','#d6336c','#0b9b76','#f2a900'][i%4]}`;document.body.append(d);d.animate([{opacity:1},{transform:`translate(${Math.cos(a)*k}px,${Math.sin(a)*k}px) scale(0)`,opacity:0}],600).onfinish=()=>d.remove()}}
 inp.oninput=run;
-const auto=t=>{const k=/[\u0980-\u09ff]/.test(t)?'unicode':/[†‡ˆ‰©ª¨¤¯®]|Av/.test(t)?'bijoy':'';if((k==='bijoy'&&toB)||(k==='unicode'&&!toB)){toB=!toB;mode();say('লেখার ধরন বুঝে দিক বদলানো হয়েছে।')}};
-inp.addEventListener('paste',()=>setTimeout(()=>auto(inp.value)));
-$('swap').onclick=()=>{if(out.value)inp.value=out.value;toB=!toB;mode()};
-$('paste').onclick=async()=>{try{inp.value=await navigator.clipboard.readText();run();auto(inp.value)}catch(e){say('বক্সে চাপ ধরে রেখে পেস্ট করুন।')}};
-$('clear').onclick=()=>{inp.value='';run()};
+function swapTo(b){if(b===toB)return;if(out.value)inp.value=out.value;mode(b);tone(600);document.querySelector('.grid').animate([{opacity:.4,transform:'scale(.98)'},{opacity:1,transform:'none'}],250)}
+$('b').onclick=()=>swapTo(true);$('u').onclick=()=>swapTo(false);
+$('paste').onclick=async()=>{try{inp.value=await navigator.clipboard.readText();run();tone(520)}catch(e){say('বক্সে চাপ ধরে রেখে পেস্ট করুন')}};
+$('clear').onclick=()=>{inp.value='';run();tone(240)};
 $('txt').onchange=async e=>{const f=e.target.files[0];if(f){inp.value=await f.text();run()}e.target.value=''};
-$('copy').onclick=async()=>{if(!out.value)return say('আগে লেখা দিন।');try{await navigator.clipboard.writeText(out.value)}catch(e){out.select();document.execCommand('copy')}say('কপি হয়েছে।')};
-$('save').onclick=()=>{if(!out.value)return say('আগে লেখা দিন।');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out.value],{type:'text/plain;charset=utf-8'}));a.download=toB?'bijoy.txt':'unicode.txt';a.click()};
-const zoom=d=>{size=Math.min(32,Math.max(14,size+d));document.body.style.setProperty('--fs',size+'px')};
-$('plus').onclick=()=>zoom(2);$('minus').onclick=()=>zoom(-2);
-try{inp.value=localStorage.getItem('draft')||''}catch(e){}
-let quiet=false,ac,timer;
-function tone(f,d=0,len=.09,v=.06){if(quiet)return;try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+d;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len)}catch(e){}}
-function burst(el){const r=el.getBoundingClientRect();for(let i=0;i<22;i++){const d=document.createElement('i'),a=i/22*6.283,k=50+Math.random()*60;d.className='dot';d.style.cssText=`left:${r.x+r.width/2}px;top:${r.y+r.height/2}px;background:${['#2f45d8','#c02d6b','#0b9b76','#f2a900'][i%4]}`;document.body.append(d);d.animate([{transform:'none',opacity:1},{transform:`translate(${Math.cos(a)*k}px,${Math.sin(a)*k}px) scale(0)`,opacity:0}],{duration:700,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>d.remove()}}
-function again(el,c){el.classList.remove(c);void el.offsetWidth;el.classList.add(c)}
-new MutationObserver(()=>{clearTimeout(timer);if($('msg').textContent)timer=setTimeout(()=>say(''),2200)}).observe($('msg'),{childList:true});
-document.addEventListener('click',e=>{const b=e.target.closest('button,.btn');if(!b)return;
-  if(b.id==='copy'){if(!out.value)return;burst(b);[660,880,1320].forEach((f,i)=>tone(f,i*.08,.18));b.textContent='✓ কপি হয়েছে';again(b,'done');setTimeout(()=>{b.textContent='কপি করুন';b.classList.remove('done')},1600)}
-  else tone(b.id==='clear'?220:520);
-  if(b.id==='swap'){again(document.querySelector('.grid'),'flip');tone(780,.07)}});
-inp.addEventListener('input',()=>{tone(1500,0,.025,.015);again(out,'flash')});
-$('mute').onclick=()=>{quiet=!quiet;$('mute').textContent=quiet?'🔇':'🔊'};
-$('engine').onchange=async e=>{const f=e.target.files[0];if(!f)return;const c=await f.text();addEngine(c);run();if(typeof ConvertToASCII==='function'){try{localStorage.setItem('engine',c)}catch(x){}say('কনভার্টার যুক্ত হয়েছে।')}else say('এই ফাইলটি কাজ করছে না।')};
-try{const c=localStorage.getItem('engine');if(c&&typeof ConvertToASCII!=='function')addEngine(c)}catch(e){}
-mode();
-</script><script>if("IntersectionObserver" in window){const o=new IntersectionObserver(a=>a.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");o.unobserve(e.target)}}));document.querySelectorAll(".rv").forEach(e=>o.observe(e))}else document.querySelectorAll(".rv").forEach(e=>e.classList.add("on"))</script></body></html>("on"))</script></body></html>
+$('copy').onclick=async()=>{const b=$('copy');if(!out.value)return say('আগে লেখা দিন');
+  try{await navigator.clipboard.writeText(out.value)}catch(e){out.select();document.execCommand('copy')}
+  burst(b);[660,880,1320].forEach((f,i)=>tone(f,i*.08));b.textContent='✓ কপি হয়েছে';b.classList.add('done');setTimeout(()=>{b.textContent='কপি করুন';b.classList.remove('done')},1600)};
+$('save').onclick=()=>{if(!out.value)return say('আগে লেখা দিন');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out.value],{type:'text/plain;charset=utf-8'}));a.download=toB?'bijoy.txt':'unicode.txt';a.click();tone(700)};
+inp.value=get('draft')||'';mode(toB);</script></body></html>
