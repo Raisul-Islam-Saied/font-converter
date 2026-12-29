@@ -62,9 +62,7 @@
               "alternateName": "রায়সুল ইসলাম সাঈদ",
               "sameAs": [
                 "https://www.facebook.com/raisulislamsaied",
-                "https://www.instagram.com/raisulislamsaied",
-                "https://www.linkedin.com/in/raisulislamsaied",
-                "https://x.com/raisulislamsaied"
+                "https://www.instagram.com/raisulislamsaied"
               ]
             },
             "featureList": [
@@ -893,6 +891,74 @@
         border-radius: 50%;
         object-fit: cover;
       }
+
+      #dev {
+        position: relative;
+        overflow: hidden;
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        gap: 24px;
+        max-width: 560px;
+        margin: 90px auto 40px;
+        padding: 40px 22px 32px;
+        border: 1px solid #ffffff26;
+        background:
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='white' stroke-opacity='.07'%3E%3Cpath d='M17 17h30v30H17zM32 11l21 21-21 21-21-21z'/%3E%3C/svg%3E"),
+          radial-gradient(circle at 50% -10%, #4f46e5 0, transparent 62%),
+          radial-gradient(circle at 100% 110%, #c2367f88 0, transparent 55%), #0e1533;
+        box-shadow: 0 24px 60px rgba(30, 30, 110, 0.35);
+      }
+      #dev .who {
+        flex-direction: column;
+        gap: 18px;
+      }
+      #dev .ava {
+        width: 124px;
+        height: 124px;
+        border: 4px solid #0e1533;
+        box-shadow:
+          0 0 0 3px #8b7cff,
+          0 0 0 8px #c2367f55,
+          0 14px 34px #0007;
+      }
+      #dev small {
+        display: block;
+        font-size: 14px;
+        letter-spacing: 0.3px;
+      }
+      #dev strong {
+        margin: 6px 0 2px;
+        font-size: 30px;
+      }
+      #dev .social {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        width: 100%;
+        max-width: 340px;
+      }
+      #dev .social a {
+        padding: 13px 8px;
+        border-radius: 16px;
+        color: #fff;
+        font-size: 15px;
+        border: 1px solid #ffffff33;
+        transition:
+          transform 0.25s,
+          box-shadow 0.25s;
+      }
+      #dev .social a.fb {
+        background: linear-gradient(135deg, #1877f2, #0b5ed0);
+      }
+      #dev .social a.ig {
+        background: linear-gradient(135deg, #7c3aed, #d62976 55%, #f08a3c);
+      }
+      #dev .social a:hover,
+      #dev .social a:focus-visible {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 26px #0006;
+      }
     </style>
   </head>
   <body>
@@ -1231,22 +1297,17 @@
         </div>
         <div class="social">
           <a
+            class="fb"
             href="https://www.facebook.com/raisulislamsaied"
             target="_blank"
             rel="me author noopener"
-            >Facebook ↗</a
+            >Facebook</a
           ><a
+            class="ig"
             href="https://www.instagram.com/raisulislamsaied"
             target="_blank"
             rel="me author noopener"
-            >Instagram ↗</a
-          ><a
-            href="https://www.linkedin.com/in/raisulislamsaied"
-            target="_blank"
-            rel="me author noopener"
-            >LinkedIn ↗</a
-          ><a href="https://x.com/raisulislamsaied" target="_blank" rel="me author noopener"
-            >Twitter (X) ↗</a
+            >Instagram</a
           >
         </div>
       </section>
