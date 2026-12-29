@@ -285,8 +285,22 @@
         src: url("SutonnyMJ/SUTOM___.TTF") format("truetype");
         font-display: swap;
       }
-      textarea.bj {
+      textarea.bj,
+      #view {
         font-family: SutonnyMJ, monospace;
+        font-size: 25px;
+        line-height: 1.6;
+      }
+      #view {
+        height: 380px;
+        overflow: auto;
+        padding: 18px 22px;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      #view .en {
+        font-family: "Times New Roman", Tinos, serif;
+        font-size: 0.85em;
       }
       .acts {
         display: flex;
@@ -468,7 +482,8 @@
         .links {
           display: none;
         }
-        textarea {
+        textarea,
+        #view {
           height: 300px;
         }
         .dev {
@@ -635,6 +650,7 @@
         <div class="pane">
           <div class="head"><label for="out" id="ol"></label><span id="oc"></span></div>
           <textarea id="out" readonly placeholder="ফলাফল এখানে দেখাবে"></textarea>
+          <div id="view" hidden></div>
           <div class="acts">
             <button id="copy" class="main">কপি করুন</button><button id="save">সংরক্ষণ</button>
           </div>
@@ -653,8 +669,8 @@
         <h3>MS Word-এ ইংরেজি ফন্ট প্রয়োগের নির্দেশিকা</h3>
         <p>
           <small
-            >বিজয় বক্সে ইংরেজি অংশ সাময়িকভাবে বাংলা অক্ষরে দেখাতে পারে। নিচের ধাপগুলো সম্পন্ন করলে তা
-            ইংরেজিতে ফিরে আসবে।</small
+            >Word-এ SutonnyMJ দেওয়ার পর ইংরেজি অংশ সাময়িকভাবে বাংলা অক্ষরে দেখাবে। নিচের ধাপগুলো সম্পন্ন
+            করলে তা ইংরেজিতে ফিরে আসবে।</small
           >
         </p>
         <ol>
@@ -825,14 +841,32 @@
           .split(/\[\[([^\n]*?)\]\]/)
           .map((p, i) => (i % 2 ? p : toUni(p)))
           .join("");
+      let parts = []; // জোড় ঘরে বিজয় লেখা, বিজোড় ঘরে ইংরেজি
       function bijoy(s) {
-        if (!$("en").checked) return ConvertToASCII(s);
         const keep = [];
-        let i = 0;
         const t = s.replace(/[!-~]+(?:[ \t]+[!-~]+)*/g, (x) =>
           /[A-Za-z0-9&_`~^\\]/.test(x) ? (keep.push(x), "\uE000") : x,
         );
-        return ConvertToASCII(t).replace(/\uE000/g, () => "[[" + keep[i++] + "]]");
+        const on = $("en").checked;
+        parts = ConvertToASCII(t)
+          .split("\uE000")
+          .flatMap((p, n) => (n ? [on ? "[[" + keep[n - 1] + "]]" : keep[n - 1], p] : [p]));
+        return parts.join("");
+      }
+      function render() {
+        const show = toB && !!out.value;
+        out.hidden = show;
+        $("view").hidden = !show;
+        if (!show) return;
+        $("view").replaceChildren(
+          ...parts.map((p, i) => {
+            if (!(i % 2)) return document.createTextNode(p);
+            const el = document.createElement("span");
+            el.className = "en";
+            el.textContent = p;
+            return el;
+          }),
+        );
       }
       function run() {
         try {
@@ -841,6 +875,7 @@
           out.value = "";
           say("এই মুহূর্তে রূপান্তর করা যাচ্ছে না");
         }
+        render();
         $("ic").textContent = num(inp.value.length);
         $("oc").textContent = num(out.value.length);
         put("draft", inp.value);
@@ -943,6 +978,8 @@
         try {
           await navigator.clipboard.writeText(out.value);
         } catch (e) {
+          $("view").hidden = true;
+          out.hidden = false;
           out.select();
           document.execCommand("copy");
         }
