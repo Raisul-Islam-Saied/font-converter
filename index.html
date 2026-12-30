@@ -30,10 +30,9 @@
       name="twitter:description"
       content="অনলাইনে ইউনিকোড টু বিজয় (SutonnyMJ) ও বিজয় টু ইউনিকোড রূপান্তর করুন। ইংরেজি ও সংখ্যা ঠিক রাখার সুবিধাসহ, ফ্রি ও লগইন ছাড়া।"
     />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%233347e8'/><text x='32' y='45' font-size='38' text-anchor='middle' fill='white'>অ</text></svg>"
-    />
+    <link rel="icon" href="favicon.ico" />
+    <link rel="apple-touch-icon" href="logo-192.png" />
+    <link rel="manifest" href="manifest.json" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Tiro+Bangla&display=swap"
@@ -1239,7 +1238,7 @@
             </header>
             <p>
               রূপান্তর আপনার ব্রাউজারেই হয়, লেখা কোনো সার্ভারে পাঠানো হয় না। শেষ খসড়াটি এই ব্রাউজারে থেকে
-              যায়, তাই অন্যের ডিভাইসে কাজ শেষে “মুছুন” চাপুন। পেজ খুলতে ইন্টারনেট লাগে।
+              যায়, তাই অন্যের ডিভাইসে কাজ শেষে “মুছুন” চাপুন। একবার খোলার পর সাধারণত ইন্টারনেট ছাড়াও চলে।
             </p>
           </article>
         </div>
@@ -1312,7 +1311,7 @@
         </div>
       </section>
     </main>
-    <footer>© ২০২৬ অক্ষর কনভার্টার</footer>
+    <footer>© ২০২৬ অক্ষর কনভার্টার · <a href="about.html">আমাদের সম্পর্কে</a></footer>
     <div id="msg" role="status"></div>
     <script>
       (() => {
@@ -1546,5 +1545,6 @@
       inp.value = get("draft") || "";
       mode(toB);
     </script>
-  </body>
+  <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});</script>
+</body>
 </html>

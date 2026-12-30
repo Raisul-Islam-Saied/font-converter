@@ -1,0 +1,14 @@
+# Netlify নিজেই $URL-এ সাইটের ঠিকানা দেয়; ডিপ্লয়ের সময় sitemap ও canonical তৈরি হয়
+[build]
+  publish = "."
+  command = '''
+printf '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>%s/</loc></url>\n<url><loc>%s/about.html</loc></url>\n</urlset>\n' "$URL" "$URL" > sitemap.xml
+printf '\nSitemap: %s/sitemap.xml\n' "$URL" >> robots.txt
+sed -i "s#</title>#</title><link rel=\"canonical\" href=\"$URL/\"><meta property=\"og:url\" content=\"$URL/\"><meta property=\"og:image\" content=\"$URL/banner.png\">#" index.html
+sed -i "s#</title>#</title><link rel=\"canonical\" href=\"$URL/about.html\">#" about.html
+'''
+
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
