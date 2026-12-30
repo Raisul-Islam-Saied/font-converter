@@ -1446,7 +1446,7 @@
       const uni = (s) =>
         s
           .split(/\[\[([^\n]*?)\]\]/)
-          .map((p, i) => (i % 2 ? p : plainUni(p)))
+          .map((p, i) => (i % 2 ? p : toUni(p).replace(/\$/g, "৳")))
           .join("");
       let parts = []; // জোড় ঘরে বিজয় লেখা, বিজোড় ঘরে ইংরেজি
       // SutonnyMJ-তে যেসব অক্ষর ও চিহ্নের চেহারা বদলে যায় (ফন্ট মিলিয়ে বানানো তালিকা)
@@ -1548,107 +1548,6 @@
         }
       }
       inp.oninput = run;
-      // ফন্টের তথ্য ছাড়াও যা নিশ্চিত: ওয়েব ঠিকানা আর দুই সংখ্যার মাঝের ×
-      const SURE =
-        /((?:https?:\/\/|www\.)[A-Za-z0-9.\-]+\.(?:com|org|net|edu|gov|info|io|bd)(?:\.bd)?(?:\/[A-Za-z0-9._\/?#=&%\-]*)?)|([0-9] *)×(?= *[0-9])/g;
-      function plainUni(p) {
-        const keep = [];
-        const t = p.replace(SURE, (m, url, num) => (keep.push(url || "×"), (num || "") + "\uE001"));
-        let i = 0;
-        return toUni(t)
-          .replace(/\$/g, "৳")
-          .replace(/\uE001/g, () => keep[i++]);
-      }
-      // Word থেকে পেস্ট: ইংরেজি ফন্টের অংশ [[ ]] এ রাখা হয়, বিজয় → ইউনিকোড তা অক্ষত রাখে
-      function fontIn(css) {
-        const m =
-          /mso-ascii-font-family\s*:\s*([^;]+)/i.exec(css) ||
-          /(?:^|;)\s*font-family\s*:\s*([^;]+)/i.exec(css);
-        return m ? m[1].split(",")[0].replace(/["']/g, "").trim() : "";
-      }
-      const isBijoy = (f) => /MJ$/i.test(f) && !/OMJ$/i.test(f);
-      function fromRich(html) {
-        if (!html) return null;
-        const doc = new DOMParser().parseFromString(html, "text/html");
-        const css = [...doc.querySelectorAll("style")]
-          .map((x) => x.textContent)
-          .join("")
-          .replace(/<!--|-->|\/\*[\s\S]*?\*\//g, "");
-        const rules = [...css.matchAll(/([^{}@]+)\{([^}]*)\}/g)]
-          .map((m) => [m[1].trim(), fontIn(m[2])])
-          .filter((r) => r[1]);
-        const segs = [];
-        const swapLast = (from, to) => {
-          const last = segs[segs.length - 1];
-          if (last && last[0] === from) last[0] = to;
-          else segs.push([to, ""]);
-        };
-        const walk = (node, font) => {
-          if (node.nodeType === 3) {
-            const v = node.nodeValue;
-            if (
-              !v.trim() &&
-              v.includes("\n") &&
-              /^(BODY|DIV|TABLE|TBODY|TR|UL|OL)$/.test(node.parentNode.tagName)
-            )
-              return;
-            segs.push([v.replace(/[\r\n\t ]+/g, " ").replace(/\u00A0/g, " "), font]);
-            return;
-          }
-          if (node.nodeType !== 1 || /^(STYLE|SCRIPT)$/.test(node.tagName)) return;
-          const style = node.getAttribute("style") || "";
-          if (/mso-tab-count/i.test(style)) return void segs.push(["\t", ""]);
-          if (node.tagName === "BR") return void segs.push(["\n", ""]);
-          let own = fontIn(style) || (node.getAttribute("face") || "").split(",")[0];
-          if (!own)
-            for (const [sel, f] of rules) {
-              try {
-                if (node.matches(sel)) own = f;
-              } catch {}
-            }
-          node.childNodes.forEach((c) => walk(c, own || font));
-          if (/^(TD|TH)$/.test(node.tagName)) swapLast("\n", "\t");
-          else if (node.tagName === "TR") swapLast("\t", "\n");
-          else if (/^(P|DIV|LI|H[1-6])$/.test(node.tagName)) segs.push(["\n", ""]);
-        };
-        walk(doc.body, "");
-        if (!segs.some(([, f]) => isBijoy(f))) return null; // ফন্টের তথ্য নেই: সাধারণ পেস্ট
-        let text = "";
-        let eng = "";
-        const flush = () => {
-          text += eng.replace(span, (core) => "[[" + core + "]]");
-          eng = "";
-        };
-        for (const [t, f] of segs) {
-          if (f && !isBijoy(f) && t !== "\n" && t !== "\t") eng += t;
-          else {
-            flush();
-            text += t;
-          }
-        }
-        flush();
-        return text.replace(/\n+$/, "");
-      }
-      async function richClip() {
-        try {
-          const items = await navigator.clipboard
-            .read({ unsanitized: ["text/html"] })
-            .catch(() => navigator.clipboard.read());
-          for (const it of items)
-            if (it.types.includes("text/html"))
-              return fromRich(await (await it.getType("text/html")).text());
-        } catch {}
-        return null;
-      }
-      inp.onpaste = (e) => {
-        if (toB) return;
-        const text = fromRich(e.clipboardData.getData("text/html"));
-        if (text === null) return;
-        e.preventDefault();
-        inp.setRangeText(text, inp.selectionStart, inp.selectionEnd, "end");
-        run();
-      };
-
       function swapTo(b) {
         if (b === toB) return;
         if (out.value) inp.value = out.value;
@@ -1666,7 +1565,7 @@
       $("u").onclick = () => swapTo(false);
       $("paste").onclick = async () => {
         try {
-          inp.value = (!toB && (await richClip())) || (await navigator.clipboard.readText());
+          inp.value = await navigator.clipboard.readText();
           run();
           tone(520);
         } catch (e) {
