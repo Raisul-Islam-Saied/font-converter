@@ -6,7 +6,10 @@
     <title>ইউনিকোড টু বিজয় ও বিজয় টু ইউনিকোড কনভার্টার | অক্ষর</title>
     <link rel="canonical" href="https://raisul-islam-saied.github.io/font-converter/" />
     <meta property="og:url" content="https://raisul-islam-saied.github.io/font-converter/" />
-    <meta property="og:image" content="https://raisul-islam-saied.github.io/font-converter/banner.png" />
+    <meta
+      property="og:image"
+      content="https://raisul-islam-saied.github.io/font-converter/banner.png"
+    />
     <meta
       name="description"
       content="অনলাইনে ইউনিকোড টু বিজয় (SutonnyMJ) ও বিজয় টু ইউনিকোড রূপান্তর করুন। ইংরেজি ও সংখ্যা ঠিক রাখার সুবিধাসহ, ফ্রি ও লগইন ছাড়া।"
@@ -961,11 +964,62 @@
         transform: translateY(-3px);
         box-shadow: 0 12px 26px #0006;
       }
-    #app{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:50;max-width:460px;margin:auto;display:flex;align-items:center;gap:12px;padding:12px;border-radius:20px;background:#0e1533;color:#fff;box-shadow:0 18px 44px #0006;text-align:left}
-#app img{border-radius:12px;flex:none}#app span{flex:1;min-width:0;line-height:1.45}#app b{display:block;font-size:15px}#app small{display:block;font-size:12px;color:#c3caf5}
-#appgo{flex:none;border:0;border-radius:99px;padding:10px 16px;font:700 14px "Hind Siliguri",sans-serif;color:#fff;background:linear-gradient(100deg,#3b45e8,#7c3aed 60%,#c2367f)}
-#appx{flex:none;border:0;background:none;color:#aab4e8;font-size:16px;padding:6px}
-</style>
+      #app {
+        position: fixed;
+        left: 12px;
+        right: 12px;
+        bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+        z-index: 50;
+        max-width: 460px;
+        margin: auto;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px;
+        border-radius: 20px;
+        background: #0e1533;
+        color: #fff;
+        box-shadow: 0 18px 44px #0006;
+        text-align: left;
+      }
+      #app img {
+        border-radius: 12px;
+        flex: none;
+      }
+      #app span {
+        flex: 1;
+        min-width: 0;
+        line-height: 1.45;
+      }
+      #app b {
+        display: block;
+        font-size: 15px;
+      }
+      #app small {
+        display: block;
+        font-size: 12px;
+        color: #c3caf5;
+      }
+      #appgo {
+        flex: none;
+        border: 0;
+        border-radius: 99px;
+        padding: 10px 16px;
+        font:
+          700 14px "Hind Siliguri",
+          sans-serif;
+        color: #fff;
+        background: linear-gradient(100deg, #3b45e8, #7c3aed 60%, #c2367f);
+      }
+      #appx {
+        flex: none;
+        border: 0;
+        background: none;
+        color: #aab4e8;
+        font-size: 16px;
+        padding: 6px;
+      }
+    </style>
   </head>
   <body>
     <nav>
@@ -1364,16 +1418,27 @@
       const uni = (s) =>
         s
           .split(/\[\[([^\n]*?)\]\]/)
-          .map((p, i) => (i % 2 ? p : toUni(p)))
+          .map((p, i) => (i % 2 ? p : toUni(p).replace(/\$/g, "৳")))
           .join("");
       let parts = []; // জোড় ঘরে বিজয় লেখা, বিজোড় ঘরে ইংরেজি
+      // SutonnyMJ-তে যেসব অক্ষর ও চিহ্নের চেহারা বদলে যায় (ফন্ট মিলিয়ে বানানো তালিকা)
+      const CHANGED =
+        "A-Za-z0-9$&@\\\\^_`|~\\u00A1-\\u00AC\\u00AE-\\u00FF\\u0152\\u0153\\u0160\\u0161\\u0178\\u017D\\u017E\\u0192\\u02C6\\u02DC\\u2013\\u201A\\u201E\\u2020-\\u2022\\u2030\\u2039\\u203A\\u20AC\\u20B9\\u2122\\u2190\\u2192\\u2211\\u221A\\u221E\\u2260\\u2264\\u2265\\u03C0";
+      const hasChanged = new RegExp("[" + CHANGED + "]");
+      // প্রথম থেকে শেষ বদলে-যাওয়া চিহ্ন পর্যন্ত; মাঝের সবকিছু ভেতরে থাকবে
+      const span = new RegExp("[" + CHANGED + "](?:.*[" + CHANGED + "])?");
+      const runs = new RegExp(
+        "(?:[!-~]|[" + CHANGED + "])+(?: +(?:[!-~]|[" + CHANGED + "])+)*",
+        "g",
+      );
       function bijoy(s) {
         const keep = [];
-        const t = s.replace(/[!-~]+(?: +[!-~]+)*/g, (x) =>
-          /[A-Za-z0-9&_`~^\\]/.test(x) ? (keep.push(x), "\uE000") : x,
-        );
+        // অদৃশ্য চিহ্ন (LRM, RLM ইত্যাদি) Word-এ বক্স হয়ে দেখায়, তাই বাদ
+        const t = s
+          .replace(/[\u200B\u200E\u200F\uFEFF]/g, "")
+          .replace(runs, (run) => run.replace(span, (core) => (keep.push(core), "\uE000")));
         const on = $("en").checked;
-        parts = ConvertToASCII(t)
+        parts = ConvertToASCII(t.replace(/৳/g, "$"))
           .split("\uE000")
           .flatMap((p, n) => (n ? [on ? "[[" + keep[n - 1] + "]]" : keep[n - 1], p] : [p]));
         return parts.join("");
@@ -1404,7 +1469,7 @@
         $("ic").textContent = num(inp.value.length);
         $("oc").textContent = num(out.value.length);
         put("draft", inp.value);
-        const eng = toB && /[A-Za-z0-9&_`~^\\]/.test(inp.value);
+        const eng = toB && hasChanged.test(inp.value);
         $("opt").hidden = !eng;
         $("guide").hidden = !(eng && $("en").checked);
       }
@@ -1552,29 +1617,53 @@
       inp.value = get("draft") || "";
       mode(toB);
     </script>
-  <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});</script>
-<div id="app" hidden>
-  <img src="logo-192.png" alt="" width="46" height="46" />
-  <span><b>অক্ষর অ্যাপ ইনস্টল করুন</b><small id="apphelp">হোম স্ক্রিন থেকে এক চাপে খুলুন</small></span>
-  <button id="appgo" type="button">ইনস্টল</button><button id="appx" type="button" aria-label="বন্ধ করুন">✕</button>
-</div>
-<script>
-(() => {
-  const el = (id) => document.getElementById(id);
-  let ask = null;
-  if (matchMedia("(display-mode: standalone)").matches || navigator.standalone) return;
-  addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); ask = e; el("app").hidden = false; });
-  addEventListener("appinstalled", () => (el("app").hidden = true));
-  setTimeout(() => (el("app").hidden = sessionStorageGet() === "1"), 2500);
-  function sessionStorageGet() { try { return sessionStorage.getItem("noapp"); } catch { return null; } }
-  el("appx").onclick = () => { el("app").hidden = true; try { sessionStorage.setItem("noapp", "1"); } catch {} };
-  el("appgo").onclick = async () => {
-    if (ask) { ask.prompt(); await ask.userChoice; ask = null; el("app").hidden = true; return; }
-    el("apphelp").textContent = /iphone|ipad/i.test(navigator.userAgent)
-      ? "Safari-তে Share → Add to Home Screen চাপুন"
-      : "Chrome-এ খুলুন, ⋮ মেনু → Add to Home screen → Install। আগে ইনস্টল করা থাকলে অ্যাপ তালিকায় দেখুন।";
-  };
-})();
-</script>
-</body>
+    <script>
+      if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+    </script>
+    <div id="app" hidden>
+      <img src="logo-192.png" alt="" width="46" height="46" />
+      <span><b>অক্ষর অ্যাপ ইনস্টল করুন</b><small id="apphelp">হোম স্ক্রিন থেকে এক চাপে খুলুন</small></span>
+      <button id="appgo" type="button">ইনস্টল</button
+      ><button id="appx" type="button" aria-label="বন্ধ করুন">✕</button>
+    </div>
+    <script>
+      (() => {
+        const el = (id) => document.getElementById(id);
+        let ask = null;
+        if (matchMedia("(display-mode: standalone)").matches || navigator.standalone) return;
+        addEventListener("beforeinstallprompt", (e) => {
+          e.preventDefault();
+          ask = e;
+          el("app").hidden = false;
+        });
+        addEventListener("appinstalled", () => (el("app").hidden = true));
+        setTimeout(() => (el("app").hidden = sessionStorageGet() === "1"), 2500);
+        function sessionStorageGet() {
+          try {
+            return sessionStorage.getItem("noapp");
+          } catch {
+            return null;
+          }
+        }
+        el("appx").onclick = () => {
+          el("app").hidden = true;
+          try {
+            sessionStorage.setItem("noapp", "1");
+          } catch {}
+        };
+        el("appgo").onclick = async () => {
+          if (ask) {
+            ask.prompt();
+            await ask.userChoice;
+            ask = null;
+            el("app").hidden = true;
+            return;
+          }
+          el("apphelp").textContent = /iphone|ipad/i.test(navigator.userAgent)
+            ? "Safari-তে Share → Add to Home Screen চাপুন"
+            : "Chrome-এ খুলুন, ⋮ মেনু → Add to Home screen → Install। আগে ইনস্টল করা থাকলে অ্যাপ তালিকায় দেখুন।";
+        };
+      })();
+    </script>
+  </body>
 </html>
