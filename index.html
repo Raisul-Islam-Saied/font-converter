@@ -4,6 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>ইউনিকোড টু বিজয় ও বিজয় টু ইউনিকোড কনভার্টার | অক্ষর</title>
+    <link rel="canonical" href="https://raisul-islam-saied.github.io/font-converter/" />
+    <meta property="og:url" content="https://raisul-islam-saied.github.io/font-converter/" />
+    <meta property="og:image" content="https://raisul-islam-saied.github.io/font-converter/banner.png" />
     <meta
       name="description"
       content="অনলাইনে ইউনিকোড টু বিজয় (SutonnyMJ) ও বিজয় টু ইউনিকোড রূপান্তর করুন। ইংরেজি ও সংখ্যা ঠিক রাখার সুবিধাসহ, ফ্রি ও লগইন ছাড়া।"
@@ -958,7 +961,11 @@
         transform: translateY(-3px);
         box-shadow: 0 12px 26px #0006;
       }
-    </style>
+    #app{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:50;max-width:460px;margin:auto;display:flex;align-items:center;gap:12px;padding:12px;border-radius:20px;background:#0e1533;color:#fff;box-shadow:0 18px 44px #0006;text-align:left}
+#app img{border-radius:12px;flex:none}#app span{flex:1;min-width:0;line-height:1.45}#app b{display:block;font-size:15px}#app small{display:block;font-size:12px;color:#c3caf5}
+#appgo{flex:none;border:0;border-radius:99px;padding:10px 16px;font:700 14px "Hind Siliguri",sans-serif;color:#fff;background:linear-gradient(100deg,#3b45e8,#7c3aed 60%,#c2367f)}
+#appx{flex:none;border:0;background:none;color:#aab4e8;font-size:16px;padding:6px}
+</style>
   </head>
   <body>
     <nav>
@@ -1546,5 +1553,28 @@
       mode(toB);
     </script>
   <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});</script>
+<div id="app" hidden>
+  <img src="logo-192.png" alt="" width="46" height="46" />
+  <span><b>অক্ষর অ্যাপ ইনস্টল করুন</b><small id="apphelp">হোম স্ক্রিন থেকে এক চাপে খুলুন</small></span>
+  <button id="appgo" type="button">ইনস্টল</button><button id="appx" type="button" aria-label="বন্ধ করুন">✕</button>
+</div>
+<script>
+(() => {
+  const el = (id) => document.getElementById(id);
+  let ask = null;
+  if (matchMedia("(display-mode: standalone)").matches || navigator.standalone) return;
+  addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); ask = e; el("app").hidden = false; });
+  addEventListener("appinstalled", () => (el("app").hidden = true));
+  setTimeout(() => (el("app").hidden = sessionStorageGet() === "1"), 2500);
+  function sessionStorageGet() { try { return sessionStorage.getItem("noapp"); } catch { return null; } }
+  el("appx").onclick = () => { el("app").hidden = true; try { sessionStorage.setItem("noapp", "1"); } catch {} };
+  el("appgo").onclick = async () => {
+    if (ask) { ask.prompt(); await ask.userChoice; ask = null; el("app").hidden = true; return; }
+    el("apphelp").textContent = /iphone|ipad/i.test(navigator.userAgent)
+      ? "Safari-তে Share → Add to Home Screen চাপুন"
+      : "Chrome-এ খুলুন, ⋮ মেনু → Add to Home screen → Install। আগে ইনস্টল করা থাকলে অ্যাপ তালিকায় দেখুন।";
+  };
+})();
+</script>
 </body>
 </html>

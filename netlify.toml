@@ -1,12 +1,7 @@
-# Netlify নিজেই $URL-এ সাইটের ঠিকানা দেয়; ডিপ্লয়ের সময় sitemap ও canonical তৈরি হয়
+# Netlify-তে নিলে ডিপ্লয়ের সময় পুরোনো ঠিকানার জায়গায় নতুনটি ($URL) বসবে
 [build]
   publish = "."
-  command = '''
-printf '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>%s/</loc></url>\n<url><loc>%s/about.html</loc></url>\n</urlset>\n' "$URL" "$URL" > sitemap.xml
-printf '\nSitemap: %s/sitemap.xml\n' "$URL" >> robots.txt
-sed -i "s#</title>#</title><link rel=\"canonical\" href=\"$URL/\"><meta property=\"og:url\" content=\"$URL/\"><meta property=\"og:image\" content=\"$URL/banner.png\">#" index.html
-sed -i "s#</title>#</title><link rel=\"canonical\" href=\"$URL/about.html\">#" about.html
-'''
+  command = 'sed -i "s#https://raisul-islam-saied.github.io/font-converter#$URL#g" index.html about.html sitemap.xml robots.txt'
 
 [[headers]]
   for = "/sw.js"
