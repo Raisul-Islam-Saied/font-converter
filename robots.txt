@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://raisul-islam-saied.github.io/font-converter/sitemap.xml
+Sitemap: https://okkhor-converter.netlify.app/sitemap.xml

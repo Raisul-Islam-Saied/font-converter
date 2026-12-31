@@ -4,11 +4,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>ইউনিকোড টু বিজয় ও বিজয় টু ইউনিকোড কনভার্টার | অক্ষর</title>
-    <link rel="canonical" href="https://raisul-islam-saied.github.io/font-converter/" />
-    <meta property="og:url" content="https://raisul-islam-saied.github.io/font-converter/" />
+    <link rel="canonical" href="https://okkhor-converter.netlify.app/" />
+    <meta property="og:url" content="https://okkhor-converter.netlify.app/" />
     <meta
       property="og:image"
-      content="https://raisul-islam-saied.github.io/font-converter/banner.png"
+      content="https://okkhor-converter.netlify.app/banner.png"
     />
     <meta
       name="description"
@@ -30,7 +30,10 @@
       property="og:description"
       content="অনলাইনে ইউনিকোড টু বিজয় (SutonnyMJ) ও বিজয় টু ইউনিকোড রূপান্তর করুন। ইংরেজি ও সংখ্যা ঠিক রাখার সুবিধাসহ, ফ্রি ও লগইন ছাড়া।"
     />
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://okkhor-converter.netlify.app/banner.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta name="twitter:title" content="ইউনিকোড টু বিজয় ও বিজয় টু ইউনিকোড কনভার্টার | অক্ষর" />
     <meta
       name="twitter:description"
@@ -1047,6 +1050,13 @@
           transform: translateY(-10px);
         }
       }
+          iframe#nl-badge-frame {
+        display: none !important;
+      }
+      footer a {
+        display: inline-block;
+        padding: 8px 4px;
+      }
     </style>
   </head>
   <body>
@@ -1376,7 +1386,7 @@
       <section class="dev" id="dev">
         <div class="who">
           <div class="ava">
-            রা<img src="developer.jpg" alt="রায়সুল ইসলাম সাঈদ" width="84" height="84" />
+            রা<img src="developer.png" alt="রায়সুল ইসলাম সাঈদ" width="84" height="84" />
           </div>
           <div>
             <small>ডিজাইন ও ডেভেলপমেন্ট</small><strong>রায়সুল ইসলাম সাঈদ</strong
@@ -1405,7 +1415,7 @@
     <script>
       (() => {
         const img = document.querySelector(".ava img");
-        const more = ["developer.png", "developer.jpeg", "developer.JPG", "developer.PNG"];
+        const more = ["developer.jpg", "developer.jpeg", "developer.JPG", "developer.PNG"];
         const next = () => (more.length ? (img.src = more.shift()) : img.remove());
         img.addEventListener("error", next);
         if (img.complete && !img.naturalWidth) next();

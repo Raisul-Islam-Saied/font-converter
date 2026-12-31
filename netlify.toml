@@ -1,7 +1,7 @@
-# Netlify-তে নিলে ডিপ্লয়ের সময় পুরোনো ঠিকানার জায়গায় নতুনটি ($URL) বসবে
+# পরে নিজের ডোমেইন নিলে ডিপ্লয়ের সময় এই ঠিকানার জায়গায় $URL বসবে
 [build]
   publish = "."
-  command = 'sed -i "s#https://raisul-islam-saied.github.io/font-converter#$URL#g" index.html about.html sitemap.xml robots.txt'
+  command = 'sed -i "s#https://okkhor-converter.netlify.app#$URL#g" index.html about.html sitemap.xml robots.txt'
 
 [[headers]]
   for = "/sw.js"

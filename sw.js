@@ -1,7 +1,7 @@
 // আগে নেটওয়ার্ক, না পেলে ক্যাশ: আপডেট সঙ্গে সঙ্গে পাওয়া যায়, অফলাইনেও চলে
-const CACHE = "okkhor-v1";
-const FILES = ["./", "index.html", "fontconverter.js", "about.html", "offline.html", "manifest.json",
-  "favicon.ico", "logo-192.png", "developer.png", "SutonnyMJ/SUTOM___.TTF"];
+const CACHE = "okkhor-v2";
+const FILES = ["./", "index.html", "fontconverter.js", "about.html", "about", "offline.html", "manifest.json",
+  "favicon.ico", "logo-192.png", "logo-512.png", "developer.png", "SutonnyMJ/SUTOM___.TTF"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => Promise.allSettled(FILES.map((f) => c.add(f)))));
   self.skipWaiting();
